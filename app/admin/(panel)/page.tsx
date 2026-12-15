@@ -1,0 +1,61 @@
+import Link from "next/link";
+import { all, one } from "@/lib/db";
+import { can, requireAdmin } from "@/lib/auth/admin";
+import { expireStaleOrders } from "@/lib/orders";
+import { paymentProvider } from "@/lib/payments";
+import { formatDate, formatNumber, formatPrice, ORDER_STATUS_LABEL } from "@/lib/format";
+import type { Order } from "@/lib/types";
+
+export const metadata = { title: "داشبورد" };
+
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
+  const me = await requireAdmin("dashboard");
+  const { denied } = await searchParams;
+  expireStaleOrders();
+  const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+  const n = (sql: string, ...p: unknown[]) => one<{ n: number }>(sql, ...p)!.n ?? 0;
+  const toShip = n("SELECT COUNT(*) AS n FROM orders WHERE status IN ('paid','processing')");
+  const today = n("SELECT COUNT(*) AS n FROM orders WHERE created_at >= ? AND status NOT IN ('pending_payment','payment_failed','cancelled')", dayStart.getTime());
+  const revenue30 = n("SELECT COALESCE(SUM(total),0) AS n FROM orders WHERE created_at >= ? AND status IN ('paid','processing','shipped','delivered')", Date.now() - 30 * 86400_000);
+  const lowStock = all<{ id: number; name: string; stock: number }>("SELECT id, name, stock FROM products WHERE is_active = 1 AND stock <= 3 ORDER BY stock LIMIT 8");
+  const unread = n("SELECT COUNT(*) AS n FROM contact_messages WHERE is_read = 0");
+  const noPrice = n("SELECT COUNT(*) AS n FROM products WHERE is_active = 1 AND price IS NULL");
+  const samples = n("SELECT COUNT(*) AS n FROM products WHERE is_sample = 1") + n("SELECT COUNT(*) AS n FROM pages WHERE is_sample = 1") + n("SELECT COUNT(*) AS n FROM testimonials WHERE is_sample = 1");
+  const recent = can(me.role, "orders") ? all<Order>("SELECT * FROM orders ORDER BY created_at DESC LIMIT 8") : [];
+  const provider = paymentProvider();
+
+  return (
+    <>
+      <div className="admin-top"><h1>سلام {me.name}</h1></div>
+      {denied && <div className="alert alert-warn" style={{ marginBottom: "1rem" }}>به آن بخش دسترسی ندارید.</div>}
+      {!provider && <div className="alert alert-error" style={{ marginBottom: "1rem" }}>درگاه پرداخت پیکربندی نشده است؛ ثبت سفارش آنلاین بسته است. متغیرهای PAYMENT_PROVIDER و ZARINPAL_MERCHANT_ID را در محیط سرور تنظیم کنید.</div>}
+      {provider?.isTest && <div className="alert alert-warn" style={{ marginBottom: "1rem" }}>درگاه در حالت آزمایشی است ({provider.label}). پیش از راه‌اندازی، درگاه واقعی را فعال کنید.</div>}
+      {samples > 0 && <div className="alert alert-info" style={{ marginBottom: "1rem" }}>{formatNumber(samples)} مورد محتوای نمونه (محصول/صفحه/نظر) هنوز با دادهٔ واقعی جایگزین نشده است.</div>}
+      <div className="stat-grid">
+        <div className="stat"><b>{formatNumber(toShip)}</b><span>سفارش آمادهٔ ارسال</span></div>
+        <div className="stat"><b>{formatNumber(today)}</b><span>سفارش پرداخت‌شدهٔ امروز</span></div>
+        <div className="stat"><b>{formatPrice(revenue30)}</b><span>فروش ۳۰ روز اخیر</span></div>
+        <div className="stat"><b>{formatNumber(unread)}</b><span>پیام خوانده‌نشده</span></div>
+        <div className="stat"><b>{formatNumber(noPrice)}</b><span>محصول فعال بدون قیمت</span></div>
+      </div>
+      <div className="admin-grid">
+        {can(me.role, "orders") && (
+          <section className="admin-card">
+            <h2>آخرین سفارش‌ها</h2>
+            {recent.length ? (
+              <div className="table-wrap"><table className="table"><thead><tr><th>کد</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody>
+                {recent.map((o) => <tr key={o.id}><td><Link href={`/admin/orders/${o.id}`} className="ltr">{o.code}</Link></td><td>{o.full_name}</td><td className="num">{formatPrice(o.total)}</td><td>{ORDER_STATUS_LABEL[o.status]}</td><td>{formatDate(o.created_at)}</td></tr>)}
+              </tbody></table></div>
+            ) : <p className="muted">هنوز سفارشی ثبت نشده است.</p>}
+          </section>
+        )}
+        {can(me.role, "products") && (
+          <section className="admin-card">
+            <h2>موجودی کم</h2>
+            {lowStock.length ? <ul>{lowStock.map((p) => <li key={p.id}><Link href={`/admin/products/${p.id}`}>{p.name}</Link> — {formatNumber(p.stock)}</li>)}</ul> : <p className="muted">موردی نیست.</p>}
+          </section>
+        )}
+      </div>
+    </>
+  );
+}
