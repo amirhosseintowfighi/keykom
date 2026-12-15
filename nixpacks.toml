@@ -1,5 +1,0 @@
-# The database uses Node's built-in SQLite (node:sqlite). The Node 22 build
-# shipped by Nixpacks (22.11) still needs this flag to expose it; newer Node
-# versions accept it harmlessly.
-[variables]
-NODE_OPTIONS = "--experimental-sqlite"

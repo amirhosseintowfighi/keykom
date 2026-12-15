@@ -28,7 +28,7 @@ tests/             تست‌های منطق سفارش، تخفیف، موجود
 
 ## اجرا
 
-پیش‌نیاز: Node.js 22.13 یا جدیدتر (روی 22.5 تا 22.12 باید `NODE_OPTIONS=--experimental-sqlite` تنظیم شود؛ فایل `nixpacks.toml` این را برای استقرار با Nixpacks انجام می‌دهد).
+پیش‌نیاز: Node.js 22.13 یا جدیدتر (روی 22.5 تا 22.12 هم کار می‌کند: اسکریپت‌های npm از طریق `scripts/with-sqlite.mjs` در صورت نیاز سوییچ `--experimental-sqlite` را خودشان اضافه می‌کنند).
 
 ```bash
 npm install

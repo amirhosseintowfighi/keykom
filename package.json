@@ -7,14 +7,14 @@
     "node": ">=22.5"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/with-sqlite.mjs next dev",
+    "build": "node scripts/with-sqlite.mjs next build",
+    "start": "node scripts/with-sqlite.mjs next start",
     "lint": "tsc --noEmit",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts",
-    "admin:create": "tsx scripts/create-admin.ts",
-    "test": "tsx --conditions=react-server --test tests/*.test.ts"
+    "db:migrate": "node scripts/with-sqlite.mjs tsx scripts/migrate.ts",
+    "db:seed": "node scripts/with-sqlite.mjs tsx scripts/seed.ts",
+    "admin:create": "node scripts/with-sqlite.mjs tsx scripts/create-admin.ts",
+    "test": "node scripts/with-sqlite.mjs tsx --conditions=react-server --test tests/*.test.ts"
   },
   "dependencies": {
     "next": "^16.5.1",
