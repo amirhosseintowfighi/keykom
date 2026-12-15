@@ -10,7 +10,7 @@ import { BoxIcon, HandIcon, LeafIcon, ShieldIcon } from "@/components/icons";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { RichText } from "@/lib/content";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
 export default function Home() {
   const s = getSettings();
@@ -24,6 +24,7 @@ export default function Home() {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Organization", name: s.store_name, url: abs("/"), logo: abs("/icon.png"),
         ...(s.phone ? { telephone: s.phone } : {}), ...(s.email ? { email: s.email } : {}),
+        ...(s.instagram || s.telegram ? { sameAs: [s.instagram && `https://instagram.com/${s.instagram}`, s.telegram && `https://t.me/${s.telegram}`].filter(Boolean) } : {}),
       }} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "WebSite", name: s.store_name, url: abs("/"),
@@ -122,6 +123,21 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="visit-title">
+        <div className="container split rev">
+          <div className="visit-art" aria-hidden="true"><span className="logo-mark" /></div>
+          <div>
+            <span className="eyebrow">مزرعهٔ گردشگری</span>
+            <h2 id="visit-title">کیکم را از نزدیک ببینید</h2>
+            <p className="muted">کیکم فقط یک فروشگاه نیست؛ یک مزرعهٔ گردشگری است. اگر دوست دارید باغ‌ها و جایی را که محصولاتتان از آن می‌آید از نزدیک ببینید، برای هماهنگی بازدید با ما در تماس باشید.</p>
+            <div style={{ display: "flex", gap: ".75rem", flexWrap: "wrap" }}>
+              <Link href="/contact" className="btn btn-dark">هماهنگی بازدید</Link>
+              <Link href="/story" className="btn btn-ghost">دربارهٔ مزرعه</Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">

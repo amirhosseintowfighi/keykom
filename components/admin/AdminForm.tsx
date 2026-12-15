@@ -30,7 +30,12 @@ export function AdminForm({ action, children, className, resetOnSuccess, confirm
         start(async () => {
           const r = (await action(fd)) ?? null;
           setState(r);
-          if (r?.ok) { if (resetOnSuccess) form.reset(); router.refresh(); }
+          if (r?.ok) {
+            if (resetOnSuccess) form.reset();
+            // never re-submit already uploaded files on the next save
+            form.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((i) => { i.value = ""; });
+            router.refresh();
+          }
         });
       }}
     >

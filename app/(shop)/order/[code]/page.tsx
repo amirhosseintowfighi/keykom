@@ -31,7 +31,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       {paid && <ClearCartOnSuccess />}
       <header className="page-head">
         {paid ? (
-          <div className="alert alert-success" role="status"><strong>سفارش شما با موفقیت ثبت و پرداخت شد.</strong> سپاس از خریدتان؛ وضعیت ارسال از همین صفحه یا حساب کاربری قابل پیگیری است.</div>
+          <div className="alert alert-success" role="status"><strong>سفارش شما با موفقیت ثبت و پرداخت شد.</strong> سپاس از خریدتان. کد سفارش را نگه دارید؛ با آن و شمارهٔ موبایلتان می‌توانید هر زمان از صفحهٔ <Link href="/track">پیگیری سفارش</Link> وضعیت ارسال را ببینید.</div>
         ) : order.status === "payment_failed" ? (
           <div className="alert alert-error" role="alert"><strong>پرداخت انجام نشد.</strong> مبلغی از حساب شما کسر نشده یا طی ۷۲ ساعت از سوی بانک بازمی‌گردد. سبد خرید شما حفظ شده است. <Link href="/cart">بازگشت به سبد</Link></div>
         ) : order.status === "cancelled" ? (

@@ -31,7 +31,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
         </div>
       </div>
       {saved && <div className="alert alert-success" style={{ marginBottom: "1rem" }}>محصول ساخته شد.</div>}
-      <AdminForm action={saveProduct} key={p?.updated_at ?? "new"}>
+      <AdminForm action={saveProduct} key={p?.id ?? "new"}>
         <input type="hidden" name="id" value={p?.id ?? ""} />
         <div className="admin-grid">
           <div>

@@ -16,11 +16,11 @@ export function Header() {
   return (
     <>
       {s.sample_notice === "1" && (
-        <div className="notice-bar sample" role="note">
+        <aside className="notice-bar sample" aria-label="اطلاعیهٔ نسخهٔ آزمایشی">
           نسخهٔ آزمایشی: قیمت‌ها، موجودی، تصاویر و برخی متن‌ها نمونه‌اند و هنوز اطلاعات واقعی فروشگاه نیستند.
-        </div>
+        </aside>
       )}
-      {s.announcement && <div className="notice-bar">{s.announcement}</div>}
+      {s.announcement && <aside className="notice-bar" aria-label="اطلاعیه">{s.announcement}</aside>}
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="brand" aria-label={`${s.store_name} — صفحهٔ اصلی`}>
@@ -29,7 +29,7 @@ export function Header() {
           </Link>
           <nav className="main-nav" aria-label="منوی اصلی"><NavLinks links={NAV} /></nav>
           <div className="header-actions">
-            <Link href="/products" className="icon-btn" aria-label="جست‌وجوی محصولات">
+            <Link href="/products#q" className="icon-btn" aria-label="جست‌وجوی محصولات">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </Link>
             <Link href="/account" className="icon-btn" aria-label="حساب کاربری"><UserIcon /></Link>

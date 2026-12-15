@@ -14,7 +14,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <div className="admin-top"><h1>ویرایش: {p?.title ?? slug}</h1><a href={PAGE_PATHS[slug]} target="_blank" className="btn btn-ghost btn-sm">مشاهده</a></div>
-      <AdminForm action={savePage} className="admin-card form-grid" key={p?.updated_at}>
+      <AdminForm action={savePage} className="admin-card form-grid">
         <input type="hidden" name="slug" value={slug} />
         <AField name="title" label="عنوان" defaultValue={p?.title} required />
         <AField name="body" label="متن" defaultValue={p?.body} textarea rows={18} hint="## تیتر، ### زیرتیتر، - فهرست، **پررنگ**؛ پاراگراف‌ها را با یک خط خالی جدا کنید. HTML پذیرفته نمی‌شود." />

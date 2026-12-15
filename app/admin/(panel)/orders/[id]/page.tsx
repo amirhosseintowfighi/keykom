@@ -52,7 +52,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             <dt>درگاه</dt><dd>{o.payment_provider === "mock" ? "آزمایشی" : o.payment_provider}</dd>
             <dt>کد پیگیری پرداخت</dt><dd className="ltr">{o.payment_ref ?? "—"}</dd>
           </dl>
-          <AdminForm action={updateOrder} className="form-grid" key={o.updated_at}>
+          <AdminForm action={updateOrder} className="form-grid">
             <input type="hidden" name="id" value={o.id} />
             <AField name="status" label="وضعیت" defaultValue={o.status} options={[{ value: o.status, label: `${ORDER_STATUS_LABEL[o.status]} (فعلی)` }, ...next.map((s) => ({ value: s, label: ORDER_STATUS_LABEL[s] }))]}
               hint={o.status === "pending_payment" ? "تأیید دستی پرداخت فقط وقتی پرداخت را خارج از سایت دریافت کرده‌اید. لغو، موجودی را برمی‌گرداند." : "لغو سفارش، موجودی کالاها را برمی‌گرداند (بازپرداخت وجه باید جداگانه انجام شود)."} />

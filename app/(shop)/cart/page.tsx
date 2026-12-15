@@ -1,4 +1,5 @@
 import { CartView } from "@/components/cart/CartView";
+import { shippingSummary } from "@/lib/orders";
 
 export const metadata = { title: "سبد خرید", robots: { index: false } };
 
@@ -11,7 +12,7 @@ export default function CartPage() {
         </ol>
         <h1>سبد خرید</h1>
       </header>
-      <CartView />
+      <CartView freeOver={shippingSummary()?.freeOver ?? null} />
     </div>
   );
 }

@@ -158,3 +158,11 @@ export const TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
   delivered: [],
   cancelled: [],
 };
+
+/** Cheapest active shipping cost and the lowest free-shipping threshold, for transparent display before checkout. */
+export function shippingSummary(): { minCost: number; freeOver: number | null } | null {
+  const ms = activeShippingMethods();
+  if (!ms.length) return null;
+  const thresholds = ms.map((m) => m.free_over).filter((v): v is number => v != null);
+  return { minCost: Math.min(...ms.map((m) => m.cost)), freeOver: thresholds.length ? Math.min(...thresholds) : null };
+}

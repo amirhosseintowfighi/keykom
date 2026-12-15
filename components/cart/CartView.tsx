@@ -9,7 +9,7 @@ import { TrashIcon } from "@/components/icons";
 
 type Item = Awaited<ReturnType<typeof cartView>>[number];
 
-export function CartView() {
+export function CartView({ freeOver }: { freeOver: number | null }) {
   const lines = useCart();
   const [items, setItems] = useState<Item[] | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -50,7 +50,8 @@ export function CartView() {
 
   return (
     <div className="cart-layout">
-      <section aria-label="کالاهای سبد">
+      <section aria-labelledby="cart-items-h">
+        <h2 id="cart-items-h" className="sr-only">کالاهای سبد</h2>
         {rows.map(({ line, item }) => (
           <div key={line.id} className="cart-line">
             <div className="thumb">
@@ -83,8 +84,27 @@ export function CartView() {
         <h2>خلاصهٔ سبد</h2>
         <div className="sum-row"><span>جمع کالاها</span><span>{formatPrice(subtotal)}</span></div>
         <div className="sum-row muted small"><span>هزینهٔ ارسال</span><span>در مرحلهٔ بعد</span></div>
+        {freeOver != null && subtotal > 0 && (
+          <div className="small" aria-live="polite" style={{ margin: ".5rem 0" }}>
+            {subtotal >= freeOver ? <span style={{ color: "var(--success)", fontWeight: 700 }}>ارسال این سفارش رایگان است.</span>
+              : <span>{formatPrice(freeOver - subtotal)} دیگر تا ارسال رایگان</span>}
+            <div className="progress" role="progressbar" aria-label="پیشرفت تا ارسال رایگان" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round((subtotal / freeOver) * 100))}>
+              <span style={{ width: `${Math.min(100, (subtotal / freeOver) * 100)}%` }} />
+            </div>
+          </div>
+        )}
         <div className="sum-row total"><span>جمع</span><span>{formatPrice(subtotal)}</span></div>
-        {blocked && <p className="error-text" role="alert">برای ادامه، کالاهای ناموجود را حذف یا تعداد را اصلاح کنید.</p>}
+        {blocked && (
+          <div role="alert">
+            <p className="error-text" style={{ marginBottom: ".4rem" }}>برخی کالاها ناموجودند یا تعدادشان بیش از موجودی است.</p>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
+              for (const { line, item } of rows) {
+                if (!item || item.price == null || item.stock <= 0) cart.remove(line.id);
+                else if (line.qty > item.stock) cart.set(line.id, item.stock);
+              }
+            }}>اصلاح خودکار سبد</button>
+          </div>
+        )}
         <Link href="/checkout" className="btn btn-block" aria-disabled={blocked} style={{ marginTop: "1rem" }}>ادامه و ثبت نشانی</Link>
         <Link href="/products" className="btn btn-ghost btn-block" style={{ marginTop: ".5rem" }}>ادامهٔ خرید</Link>
       </aside>

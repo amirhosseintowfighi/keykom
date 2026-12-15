@@ -12,7 +12,7 @@ export function ContactForm() {
     <form action={action} className="panel form-grid" noValidate>
       <h2>ارسال پیام</h2>
       {s?.message && <div className="alert alert-error" role="alert">{s.message}</div>}
-      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}><label>وب‌سایت<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div aria-hidden="true" className="sr-only"><label>وب‌سایت<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <Field name="name" label="نام" defaultValue={v.name} error={e.name} autoComplete="name" required />
       <Field name="contact" label="شماره یا ایمیل" defaultValue={v.contact} error={e.contact} dir="ltr" required />
       <Field name="body" label="پیام" defaultValue={v.body} error={e.body} textarea required />

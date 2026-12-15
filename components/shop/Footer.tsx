@@ -1,28 +1,31 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 import { toFa } from "@/lib/format";
+import { MadeBy } from "./MadeBy";
+import { activeCategories } from "@/lib/catalog";
 
 export function Footer() {
   const s = getSettings();
+  const cats = activeCategories();
   const year = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric" }).format(new Date());
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <div>
+        <div className="brand-col">
           <span className="logo" role="img" aria-label={s.store_name} />
           {s.tagline && <p className="small" style={{ marginTop: "1rem" }}>{s.tagline}</p>}
         </div>
         <div>
-          <h2>فروشگاه</h2>
+          <h2>محصولات مزرعه</h2>
           <ul>
+            {cats.map((c) => <li key={c.id}><Link href={`/category/${c.slug}`}>{c.name}</Link></li>)}
             <li><Link href="/products">همهٔ محصولات</Link></li>
-            <li><Link href="/cart">سبد خرید</Link></li>
-            <li><Link href="/account">حساب کاربری و پیگیری سفارش</Link></li>
           </ul>
         </div>
         <div>
           <h2>راهنما</h2>
           <ul>
+            <li><Link href="/story">داستان مزرعه</Link></li>
             <li><Link href="/info/shipping">قوانین خرید و ارسال</Link></li>
             <li><Link href="/info/privacy">حریم خصوصی</Link></li>
             <li><Link href="/info/terms">شرایط استفاده</Link></li>
@@ -30,8 +33,10 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2>ارتباط با ما</h2>
+          <h2>خرید و ارتباط</h2>
           <ul>
+            <li><Link href="/track">پیگیری سفارش</Link></li>
+            <li><Link href="/account">حساب کاربری</Link></li>
             {s.phone && <li>تلفن: <a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`} className="ltr">{toFa(s.phone)}</a></li>}
             {s.email && <li>ایمیل: <a href={`mailto:${s.email}`} className="ltr">{s.email}</a></li>}
             {s.address && <li>{s.address}</li>}
@@ -46,6 +51,7 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {year} {s.store_name}. همهٔ حقوق محفوظ است.</span>
+        <MadeBy />
       </div>
     </footer>
   );

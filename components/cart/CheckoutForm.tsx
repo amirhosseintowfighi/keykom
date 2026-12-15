@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useCart } from "./store";
 import { placeOrder, previewQuote } from "@/app/(shop)/checkout/actions";
 import { formatPrice, toFa } from "@/lib/format";
@@ -20,7 +20,16 @@ export function CheckoutForm({ methods, defaults, providerLabel, testMode }: {
   const [appliedCode, setAppliedCode] = useState("");
   const [q, setQ] = useState<Q | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const alertRef = useRef<HTMLDivElement>(null);
   useEffect(() => setHydrated(true), []);
+  // After a failed submit, move focus to the first invalid field (or the summary) so keyboard and screen-reader users land on the problem.
+  useEffect(() => {
+    if (!state?.message) return;
+    const firstBad = Object.keys(state.errors ?? {})[0];
+    const el = (firstBad && document.querySelector<HTMLElement>(`[name="${firstBad}"]`)) || alertRef.current;
+    el?.focus();
+    el?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [state]);
   const v = { ...defaults, ...(state?.values ?? {}) };
   const e = state?.errors ?? {};
 
@@ -40,7 +49,7 @@ export function CheckoutForm({ methods, defaults, providerLabel, testMode }: {
       <input type="hidden" name="cart" value={JSON.stringify(lines)} />
       <input type="hidden" name="discountCode" value={appliedCode} />
       <div className="stack">
-        {state?.message && <div className="alert alert-error" role="alert">{state.message}</div>}
+        {state?.message && <div className="alert alert-error" role="alert" tabIndex={-1} ref={alertRef}>{state.message}</div>}
         <fieldset className="panel">
           <legend>اطلاعات گیرنده</legend>
           <div className="form-grid cols-2">

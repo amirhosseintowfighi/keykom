@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { isPurchasable, parseFaqs, productBySlug, productImages, relatedProducts } from "@/lib/catalog";
 import { formatPrice, toFa } from "@/lib/format";
+import { shippingSummary } from "@/lib/orders";
 import { mediaUrl } from "@/lib/uploads";
 import { RichText, plainText } from "@/lib/content";
 import { JsonLd, abs } from "@/lib/seo";
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const imgs = productImages(p.id);
   const description = p.seo_description || p.short_description || plainText(p.description);
   return {
-    title: p.seo_title || p.name,
+    title: p.seo_title || [p.name, p.weight_label].filter(Boolean).join(" "),
     description,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { title: p.name, description, type: "website", images: imgs[0] ? [{ url: mediaUrl(imgs[0].file), width: imgs[0].width, height: imgs[0].height }] : undefined },
+    openGraph: { title: p.name, description, type: "website", url: `/product/${p.slug}`, images: imgs[0] ? [{ url: mediaUrl(imgs[0].file), width: imgs[0].width, height: imgs[0].height }] : undefined },
     robots: p.is_sample ? { index: false, follow: true } : undefined,
   };
 }
@@ -36,6 +37,7 @@ export default async function ProductPage({ params }: Props) {
   const faqs = parseFaqs(p.faqs);
   const related = relatedProducts(p);
   const buyable = isPurchasable(p);
+  const ship = shippingSummary();
 
   const ld = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.short_description || plainText(p.description, 300),
@@ -64,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
         )}
         <div className="pdp-info">
           <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", marginBottom: ".5rem" }}>
-            {p.category_name && <span className="badge badge-leaf">{p.category_name}</span>}
+            {p.category_slug && <Link href={`/category/${p.category_slug}`} className="badge badge-leaf">{p.category_name}</Link>}
             {p.is_sample === 1 && <span className="badge badge-sample">محصول نمونه — اطلاعات آزمایشی</span>}
           </div>
           <h1>{p.name}</h1>
@@ -77,15 +79,25 @@ export default async function ProductPage({ params }: Props) {
             {p.price != null && p.compare_at_price != null && p.compare_at_price > p.price && (<><dt>صرفه‌جویی</dt><dd>{formatPrice(p.compare_at_price - p.price)}</dd></>)}
           </dl>
           {buyable ? (
-            <AddToCart id={p.id} name={p.name} max={p.stock} />
+            <AddToCart id={p.id} name={p.name} max={p.stock} priceLabel={formatPrice(p.price)} />
           ) : (
             <div className="alert alert-info" role="status">
               {p.price == null ? "قیمت این محصول هنوز اعلام نشده است." : "این محصول فعلاً موجود نیست."} برای اطلاع از زمان موجودشدن <Link href="/contact">با ما در تماس باشید</Link>.
             </div>
           )}
+          {ship && (
+            <p className="ship-note">
+              <TruckIcon />
+              <span>
+                {ship.minCost ? `هزینهٔ ارسال از ${formatPrice(ship.minCost)}` : "ارسال رایگان"}
+                {ship.freeOver != null && ship.minCost > 0 && `؛ رایگان برای سفارش‌های بالای ${formatPrice(ship.freeOver)}`}.{" "}
+                <Link href="/info/shipping">جزئیات ارسال و مرجوعی</Link>
+              </span>
+            </p>
+          )}
           <div className="trust-row">
             <span><LeafIcon /> تولید مزرعهٔ کیکم</span>
-            <span><TruckIcon /> <Link href="/info/shipping">شرایط ارسال</Link></span>
+            <span><TruckIcon /> <Link href="/contact">پرسش دربارهٔ محصول</Link></span>
             <span><ShieldIcon /> پرداخت از درگاه بانکی</span>
           </div>
         </div>
