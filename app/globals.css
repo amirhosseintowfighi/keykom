@@ -1,3 +1,13 @@
+/* Primary brand font: Yekan Bakh (commercial, deployed separately — see public/fonts/yekan-bakh/README.md).
+   Its variable "wght" axis spans 1–1000, so CSS weights map directly. Vazirmatn (OFL) is the fallback. */
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("/fonts/yekan-bakh/YekanBakhFaNum-VF.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Vazirmatn";
   src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
@@ -49,8 +59,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
-  font-feature-settings: "ss01";
+  font-family: "Yekan Bakh", "Vazirmatn", Tahoma, system-ui, sans-serif;
   background: var(--cream);
   color: var(--text);
   line-height: 1.85;

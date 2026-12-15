@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import fs from "node:fs";
+import path from "node:path";
 import "./globals.css";
 import { getSettings, siteUrl } from "@/lib/settings";
 
@@ -16,13 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Preload whichever primary font is actually deployed (Yekan Bakh is not in the repo). */
+const YEKAN = "/fonts/yekan-bakh/YekanBakhFaNum-VF.woff2";
+const hasYekan = fs.existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", YEKAN));
+
 export const viewport: Viewport = { themeColor: "#2b2620", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
       <head>
-        <link rel="preload" href="/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href={hasYekan ? YEKAN : "/fonts/Vazirmatn-Variable.woff2"} as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>
     </html>
