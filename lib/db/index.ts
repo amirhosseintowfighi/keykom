@@ -1,43 +1,35 @@
 import "server-only";
-import Database from "better-sqlite3";
-import fs from "node:fs";
-import path from "node:path";
-import { runMigrations } from "./migrate";
+import { openSqlite, transaction, type Db } from "./sqlite";
 
 declare global {
   // eslint-disable-next-line no-var
-  var __keykomDb: Database.Database | undefined;
+  var __keykomDb: Db | undefined;
 }
 
 /** Single shared connection. All queries use prepared statements with bound parameters. */
-export function db(): Database.Database {
+export function db(): Db {
   if (!globalThis.__keykomDb) {
-    const file = path.resolve(/*turbopackIgnore: true*/ process.env.DATABASE_PATH || "./data/keykom.db");
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    const conn = new Database(file);
-    conn.pragma("journal_mode = WAL");
-    conn.pragma("foreign_keys = ON");
-    conn.pragma("busy_timeout = 5000");
-    runMigrations(conn);
-    globalThis.__keykomDb = conn;
+    globalThis.__keykomDb = openSqlite(process.env.DATABASE_PATH || "./data/keykom.db");
   }
   return globalThis.__keykomDb;
 }
 
 export const now = () => Date.now();
 
+type Param = null | number | bigint | string | Uint8Array;
+
 export function one<T>(sql: string, ...params: unknown[]): T | undefined {
-  return db().prepare(sql).get(...params) as T | undefined;
+  return db().prepare(sql).get(...(params as Param[])) as T | undefined;
 }
 
 export function all<T>(sql: string, ...params: unknown[]): T[] {
-  return db().prepare(sql).all(...params) as T[];
+  return db().prepare(sql).all(...(params as Param[])) as T[];
 }
 
 export function run(sql: string, ...params: unknown[]) {
-  return db().prepare(sql).run(...params);
+  return db().prepare(sql).run(...(params as Param[]));
 }
 
 export function tx<T>(fn: () => T): T {
-  return db().transaction(fn)();
+  return transaction(db(), fn);
 }

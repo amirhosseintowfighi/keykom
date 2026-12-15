@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   // Resolve metadata before streaming so notFound() can still return a real 404 status.
   htmlLimitedBots: /.*/,
   reactStrictMode: true,
-  serverExternalPackages: ["better-sqlite3", "sharp"],
+  serverExternalPackages: ["sharp"],
   experimental: {
     serverActions: { bodySizeLimit: "6mb" },
   },
