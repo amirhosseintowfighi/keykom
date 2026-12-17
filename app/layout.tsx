@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const YEKAN = "/fonts/yekan-bakh/YekanBakhFaNum-VF.woff2";
 const hasYekan = fs.existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", YEKAN));
 
-export const viewport: Viewport = { themeColor: "#2b2620", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f6f1e7", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

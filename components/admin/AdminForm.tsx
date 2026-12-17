@@ -1,6 +1,6 @@
 "use client";
 import { useBlurCheck } from "@/components/form/useBlurCheck";
-import { createContext, useContext, useState, useTransition, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { AdminResult } from "@/lib/admin/crud";
 
@@ -16,9 +16,19 @@ export function AdminForm({ action, children, className, resetOnSuccess, confirm
 }) {
   const [state, setState] = useState<AdminResult | null>(null);
   const [pending, start] = useTransition();
+  const [dirty, setDirty] = useState(false);
   const router = useRouter();
+  // Ask before closing or reloading the tab while there are unsaved edits.
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   return (
     <form
+      onInput={() => setDirty(true)}
+      onChange={() => setDirty(true)}
       className={className}
       encType={encType}
       noValidate
@@ -32,10 +42,15 @@ export function AdminForm({ action, children, className, resetOnSuccess, confirm
           const r = (await action(fd)) ?? null;
           setState(r);
           if (r?.ok) {
+            setDirty(false);
             if (resetOnSuccess) form.reset();
             // never re-submit already uploaded files on the next save
             form.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((i) => { i.value = ""; });
             router.refresh();
+          } else if (r?.errors) {
+            // move focus to the first field the server rejected
+            const first = Object.keys(r.errors)[0];
+            if (first) requestAnimationFrame(() => form.querySelector<HTMLElement>(`[name="${CSS.escape(first)}"]`)?.focus());
           }
         });
       }}
@@ -61,7 +76,7 @@ export function AField({ name, label, defaultValue, type = "text", hint, textare
   const id = `a-${name}`;
   const common = {
     id, name, "aria-invalid": error ? true : undefined, "aria-describedby": [error && `${id}-e`, hint && `${id}-h`].filter(Boolean).join(" ") || undefined,
-    required, dir, placeholder, onBlur, onInput,
+    required, dir, placeholder, onBlur, onInput, spellCheck: dir === "ltr" || type === "email" ? false : undefined,
   };
   const dv = defaultValue == null ? "" : String(defaultValue);
   return (

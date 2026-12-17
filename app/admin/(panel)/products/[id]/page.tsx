@@ -53,7 +53,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
                   {imgs.map((im) => (
                     <figure key={im.id}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={mediaUrl(im.file, 600)} alt={im.alt} />
+                      <img src={mediaUrl(im.file, 600)} alt={im.alt} width={600} height={600} loading="lazy" />
                       <figcaption>
                         <label className="small">متن جایگزین<input name={`alt_${im.id}`} className="input" defaultValue={im.alt} /></label>
                         <label className="small">ترتیب<input name={`order_${im.id}`} className="input" defaultValue={im.sort_order} inputMode="numeric" dir="ltr" /></label>

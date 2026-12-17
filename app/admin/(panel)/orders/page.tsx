@@ -24,7 +24,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
           <option value="">همهٔ وضعیت‌ها</option>
           {Object.entries(ORDER_STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
-        <button className="btn btn-dark btn-sm">فیلتر</button>
+        <button className="btn btn-dark btn-sm">اعمال فیلتر</button>
       </form>
       <div className="table-wrap"><table className="table">
         <thead><tr><th>کد</th><th>مشتری</th><th>موبایل</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead>

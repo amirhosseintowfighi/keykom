@@ -48,7 +48,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         <section className="admin-card">
           <h2>مدیریت سفارش</h2>
           <dl className="spec-list small">
-            <dt>ثبت</dt><dd>{formatDate(o.created_at)}</dd>
+            <dt>تاریخ ثبت</dt><dd>{formatDate(o.created_at)}</dd>
             <dt>درگاه</dt><dd>{o.payment_provider === "mock" ? "آزمایشی" : o.payment_provider}</dd>
             <dt>کد پیگیری پرداخت</dt><dd className="ltr">{o.payment_ref ?? "—"}</dd>
           </dl>
