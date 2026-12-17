@@ -86,7 +86,7 @@ export function CartView({ freeOver }: { freeOver: number | null }) {
         <div className="sum-row muted small"><span>هزینهٔ ارسال</span><span>در مرحلهٔ بعد</span></div>
         {freeOver != null && subtotal > 0 && (
           <div className="small" aria-live="polite" style={{ margin: ".5rem 0" }}>
-            {subtotal >= freeOver ? <span style={{ color: "var(--success)", fontWeight: 700 }}>ارسال این سفارش رایگان است.</span>
+            {subtotal >= freeOver ? <span style={{ color: "var(--success)", fontWeight: 500 }}>ارسال این سفارش رایگان است.</span>
               : <span>{formatPrice(freeOver - subtotal)} دیگر تا ارسال رایگان</span>}
             <div className="progress" role="progressbar" aria-label="پیشرفت تا ارسال رایگان" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round((subtotal / freeOver) * 100))}>
               <span style={{ width: `${Math.min(100, (subtotal / freeOver) * 100)}%` }} />

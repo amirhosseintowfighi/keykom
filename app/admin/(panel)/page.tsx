@@ -32,9 +32,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {provider?.isTest && <div className="alert alert-warn" style={{ marginBottom: "1rem" }}>درگاه در حالت آزمایشی است ({provider.label}). پیش از راه‌اندازی، درگاه واقعی را فعال کنید.</div>}
       {samples > 0 && <div className="alert alert-info" style={{ marginBottom: "1rem" }}>{formatNumber(samples)} مورد محتوای نمونه (محصول/صفحه/نظر) هنوز با دادهٔ واقعی جایگزین نشده است.</div>}
       <div className="stat-grid">
+        <div className="stat stat-lead"><b>{formatNumber(revenue30)} <small>تومان</small></b><span>فروش ۳۰ روز اخیر</span></div>
         <div className="stat"><b>{formatNumber(toShip)}</b><span>سفارش آمادهٔ ارسال</span></div>
         <div className="stat"><b>{formatNumber(today)}</b><span>سفارش پرداخت‌شدهٔ امروز</span></div>
-        <div className="stat"><b>{formatPrice(revenue30)}</b><span>فروش ۳۰ روز اخیر</span></div>
         <div className="stat"><b>{formatNumber(unread)}</b><span>پیام خوانده‌نشده</span></div>
         <div className="stat"><b>{formatNumber(noPrice)}</b><span>محصول فعال بدون قیمت</span></div>
       </div>

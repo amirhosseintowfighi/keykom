@@ -1,4 +1,5 @@
 "use client";
+import { useBlurCheck } from "@/components/form/useBlurCheck";
 import { createContext, useContext, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { AdminResult } from "@/lib/admin/crud";
@@ -56,11 +57,11 @@ type FieldProps = {
 };
 
 export function AField({ name, label, defaultValue, type = "text", hint, textarea, rows, required, dir, className, options, placeholder, inputMode, accept, multiple }: FieldProps) {
-  const error = useFieldError(name);
+  const { error, onBlur, onInput } = useBlurCheck(useFieldError(name), label);
   const id = `a-${name}`;
   const common = {
     id, name, "aria-invalid": error ? true : undefined, "aria-describedby": [error && `${id}-e`, hint && `${id}-h`].filter(Boolean).join(" ") || undefined,
-    required, dir, placeholder,
+    required, dir, placeholder, onBlur, onInput,
   };
   const dv = defaultValue == null ? "" : String(defaultValue);
   return (
@@ -74,7 +75,7 @@ export function AField({ name, label, defaultValue, type = "text", hint, textare
         <input className="input" type={type} defaultValue={type === "file" ? undefined : dv} inputMode={inputMode} accept={accept} multiple={multiple} {...common} />
       )}
       {hint && <span id={`${id}-h`} className="hint">{hint}</span>}
-      {error && <span id={`${id}-e`} className="error-text">{error}</span>}
+      {error && <span id={`${id}-e`} className="error-text" role="alert">{error}</span>}
     </div>
   );
 }
