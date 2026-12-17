@@ -145,3 +145,19 @@ export function LostDoor(p: P) {
     </svg>
   );
 }
+
+/** Placeholder for a room without photos: a small cottage with a lit window, in the brand palette. */
+export function RoomArt(p: P) {
+  return (
+    <svg viewBox="0 0 160 120" {...base()} {...p}>
+      <rect width="160" height="120" fill={C.sand} />
+      <rect x="0" y="92" width="160" height="28" fill={C.leafL} />
+      <path d="M34 92V54l46-30 46 30v38z" fill={C.cream} stroke={C.ink} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M26 58 80 22l54 36" fill="none" stroke={C.bark} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M70 92V70a10 10 0 0 1 20 0v22z" fill={C.ink} />
+      <rect x="44" y="62" width="16" height="14" rx="2" fill={C.amberL} stroke={C.ink} strokeWidth="2" />
+      <rect x="100" y="62" width="16" height="14" rx="2" fill={C.amberL} stroke={C.ink} strokeWidth="2" />
+      <circle cx="138" cy="80" r="12" fill={C.leaf} /><rect x="136" y="88" width="4" height="8" fill={C.bark} />
+    </svg>
+  );
+}

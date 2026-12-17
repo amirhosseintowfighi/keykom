@@ -6,6 +6,7 @@ import { CartBadge, MobileMenu, NavLinks } from "./HeaderClient";
 export const NAV = [
   { href: "/", label: "خانه" },
   { href: "/products", label: "محصولات" },
+  { href: "/stay", label: "اقامتگاه" },
   { href: "/story", label: "داستان مزرعه" },
   { href: "/faq", label: "پرسش‌های متداول" },
   { href: "/contact", label: "تماس با ما" },

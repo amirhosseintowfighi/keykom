@@ -9,7 +9,7 @@ export function TrackForm() {
   return (
     <form action={action} className="panel form-grid" noValidate>
       {s?.message && <div className="alert alert-error" role="alert">{s.message}</div>}
-      <Field name="code" label="کد سفارش" defaultValue={s?.values?.code} dir="ltr" placeholder="KK-XXXXXXXX" autoComplete="off" required />
+      <Field name="code" label="کد سفارش یا رزرو" defaultValue={s?.values?.code} dir="ltr" placeholder="KK-… یا ST-…" autoComplete="off" required />
       <Field name="phone" label="شمارهٔ موبایل ثبت‌شده در سفارش" defaultValue={s?.values?.phone} dir="ltr" inputMode="tel" autoComplete="tel" required />
       <button className="btn" disabled={pending}>{pending ? "در حال جست‌وجو…" : "پیگیری سفارش"}</button>
     </form>

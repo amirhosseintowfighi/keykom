@@ -35,7 +35,7 @@ export function ProductCard({ p, headingLevel = 3 }: { p: ProductWithMeta; headi
         )}
       </div>
       <div className="product-body">
-        {p.category_name && <span className="product-meta">{p.category_name}{p.weight_label ? ` · ${p.weight_label}` : ""}</span>}
+        {p.category_name && <span className="product-meta">{p.category_name}{p.weight_label ? `، ${p.weight_label}` : ""}</span>}
         <H><Link href={`/product/${p.slug}`}>{p.name}</Link></H>
         <div className="product-foot">
           <Price p={p} />

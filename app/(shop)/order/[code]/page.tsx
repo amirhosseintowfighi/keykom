@@ -40,9 +40,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           <div className="alert alert-info" role="status">این سفارش در انتظار پرداخت است.</div>
         )}
         <h1 style={{ marginTop: "1.25rem" }}>سفارش <span className="ltr">{order.code}</span></h1>
-        <p className="muted">ثبت‌شده در {formatDate(order.created_at)} · وضعیت: <strong>{ORDER_STATUS_LABEL[order.status]}</strong>
-          {order.payment_ref && <> · کد پیگیری پرداخت: <span className="ltr">{toFa(order.payment_ref)}</span></>}
-          {order.tracking_code && <> · کد رهگیری مرسوله: <span className="ltr">{toFa(order.tracking_code)}</span></>}</p>
+        <p className="muted">ثبت‌شده در {formatDate(order.created_at)}، وضعیت: <strong>{ORDER_STATUS_LABEL[order.status]}</strong>
+          {order.payment_ref && <>، کد پیگیری پرداخت: <span className="ltr">{toFa(order.payment_ref)}</span></>}
+          {order.tracking_code && <>، کد رهگیری مرسوله: <span className="ltr">{toFa(order.tracking_code)}</span></>}</p>
       </header>
       <div className="panel">
         <div className="table-wrap" style={{ border: 0 }}>
@@ -59,7 +59,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           {order.discount_amount > 0 && <div className="sum-row"><span>تخفیف</span><span>−{formatPrice(order.discount_amount)}</span></div>}
           <div className="sum-row total"><span>جمع کل</span><span>{formatPrice(order.total)}</span></div>
         </div>
-        <p className="small muted" style={{ marginTop: "1rem" }}>گیرنده: {order.full_name} · {order.province}، {order.city}</p>
+        <p className="small muted" style={{ marginTop: "1rem" }}>گیرنده: {order.full_name}، {order.province}، {order.city}</p>
       </div>
       <p style={{ marginTop: "1.5rem" }}><Link href="/products" className="btn btn-ghost">بازگشت به فروشگاه</Link></p>
     </div>

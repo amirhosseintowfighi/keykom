@@ -57,3 +57,26 @@ export interface Testimonial {
 export interface Faq { id: number; question: string; answer: string; is_active: number; sort_order: number }
 export interface ContactMessage { id: number; name: string; contact: string; body: string; is_read: number; created_at: number }
 export interface FaqItem { q: string; a: string }
+
+export interface Room {
+  id: number; slug: string; name: string; summary: string; description: string; amenities: string; beds: string; size_label: string;
+  base_guests: number; max_guests: number; extra_guest_price: number; price_weekday: number | null; price_weekend: number | null;
+  min_nights: number; max_nights: number; units: number; is_active: number; is_sample: number; sort_order: number;
+  seo_title: string; seo_description: string; created_at: number; updated_at: number;
+}
+export interface RoomImage { id: number; room_id: number; file: string; width: number; height: number; alt: string; sort_order: number }
+export interface RoomRate {
+  id: number; room_id: number | null; label: string; starts_on: string; ends_on: string; kind: "fixed" | "percent"; value: number;
+  min_nights: number | null; is_active: number;
+}
+export interface RoomBlock { id: number; room_id: number | null; starts_on: string; ends_on: string; reason: string; created_at: number }
+export type BookingStatus = "pending_payment" | "payment_failed" | "confirmed" | "checked_in" | "completed" | "cancelled" | "no_show";
+export interface Booking {
+  id: number; code: string; access_token: string; customer_id: number | null; room_id: number | null; room_name: string;
+  check_in: string; check_out: string; nights: number; adults: number; children: number; status: BookingStatus;
+  full_name: string; phone: string; email: string | null; national_id: string; arrival_time: string; note: string;
+  nights_total: number; extra_total: number; discount_code: string | null; discount_amount: number; total: number;
+  pay_now: number; paid_amount: number; refund_amount: number; payment_provider: string; payment_authority: string | null;
+  payment_ref: string | null; source: "online" | "admin"; cancel_requested: number; cancel_reason: string; admin_note: string;
+  hold_until: number | null; created_at: number; updated_at: number;
+}

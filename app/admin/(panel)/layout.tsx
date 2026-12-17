@@ -9,6 +9,8 @@ export const metadata = { title: { default: "پنل مدیریت", template: "%s
 const LINKS: { href: string; label: string; perm: Permission }[] = [
   { href: "/admin", label: "داشبورد", perm: "dashboard" },
   { href: "/admin/orders", label: "سفارش‌ها", perm: "orders" },
+  { href: "/admin/bookings", label: "رزروها", perm: "stays" },
+  { href: "/admin/rooms", label: "اتاق‌ها و قیمت‌ها", perm: "stays" },
   { href: "/admin/products", label: "محصولات", perm: "products" },
   { href: "/admin/categories", label: "دسته‌بندی‌ها", perm: "categories" },
   { href: "/admin/customers", label: "مشتریان", perm: "customers" },
@@ -19,7 +21,7 @@ const LINKS: { href: string; label: string; perm: Permission }[] = [
   { href: "/admin/testimonials", label: "نظرات مشتریان", perm: "content" },
   { href: "/admin/faqs", label: "پرسش‌های متداول", perm: "content" },
   { href: "/admin/messages", label: "پیام‌های تماس", perm: "messages" },
-  { href: "/admin/settings", label: "تنظیمات فروشگاه", perm: "settings" },
+  { href: "/admin/settings", label: "تنظیمات سایت", perm: "settings" },
   { href: "/admin/users", label: "کاربران پنل", perm: "users" },
   { href: "/admin/profile", label: "حساب من", perm: "dashboard" },
 ];
@@ -33,7 +35,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <Link href="/admin" className="brand"><span className="logo-mark" style={{ width: 44 }} aria-hidden="true" /><span className="brand-name">کیکم<small>پنل مدیریت</small></span></Link>
         <AdminNav links={LINKS.filter((l) => can(me.role, l.perm))} />
         <div className="small" style={{ marginTop: "1.5rem", color: "rgb(246 241 231 / 70%)" }}>
-          {me.name} · {ROLE_LABEL[me.role]}
+          {me.name}، {ROLE_LABEL[me.role]}
           <form action={adminLogout} style={{ marginTop: ".5rem" }}><button className="btn btn-light btn-sm">خروج</button></form>
           <Link href="/" style={{ display: "inline-block", marginTop: ".75rem", color: "inherit" }}>مشاهدهٔ فروشگاه ↗</Link>
         </div>

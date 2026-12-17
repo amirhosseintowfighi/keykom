@@ -14,6 +14,7 @@ import { SETTING_FIELDS } from "@/lib/settings";
 import { ILLUSTRATIONS } from "@/components/illustrations";
 import { email, fieldErrors, formObject, intStr, opt, optIntStr, password, req, slug } from "@/lib/validation";
 import type { Order, OrderStatus, Role } from "@/lib/types";
+import { toEn } from "@/lib/format";
 
 const ALL = ["/"];
 const href = z.string().transform((s) => s.trim()).pipe(z.union([z.literal(""), z.string().regex(/^\/(?!\/)[^\s]*$/, "فقط مسیر داخلی مثل /products مجاز است.").max(200)]));
@@ -296,6 +297,11 @@ export async function saveSettings(fd: FormData): Promise<AdminResult> {
       let val = f.type === "bool" ? (v[f.key] === "on" ? "1" : "0") : (v[f.key] ?? "").trim().slice(0, f.type === "textarea" ? 4000 : 300);
       if (f.key === "email" && val && !z.email().safeParse(val).success) { errors[f.key] = "ایمیل معتبر نیست."; continue; }
       if (f.key === "enamad_url" && val && !/^https:\/\/trustseal\.enamad\.ir\/\S+$/.test(val)) { errors[f.key] = "فقط نشانی صفحهٔ trustseal.enamad.ir پذیرفته می‌شود."; continue; }
+      if (f.type === "number" && val) {
+        val = toEn(val).replace(/[,٬\s]/g, "");
+        if (!/^\d{1,4}$/.test(val)) { errors[f.key] = "عدد معتبر وارد کنید."; continue; }
+        if (f.key === "stay_deposit_percent" && (Number(val) < 10 || Number(val) > 100)) { errors[f.key] = "عددی بین ۱۰ تا ۱۰۰ وارد کنید."; continue; }
+      }
       if ((f.key === "instagram" || f.key === "telegram") && val) val = val.replace(/^@/, "");
       if ((f.key === "instagram" || f.key === "telegram") && val && !/^[A-Za-z0-9_.]{2,40}$/.test(val)) { errors[f.key] = "نام کاربری معتبر نیست."; continue; }
       run("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", f.key, val);

@@ -60,7 +60,7 @@ export function CartView({ freeOver }: { freeOver: number | null }) {
             </div>
             <div>
               {item ? <h3><Link href={`/product/${item.slug}`}>{item.name}</Link></h3> : <h3>کالای حذف‌شده</h3>}
-              <div className="muted small">{item?.weight}{item?.price != null ? ` · ${formatPrice(item.price)}` : ""}</div>
+              <div className="muted small">{item?.weight}{item?.price != null ? `، ${formatPrice(item.price)}` : ""}</div>
               {item && item.stock > 0 && line.qty > item.stock && <div className="error-text">فقط {toFa(item.stock)} عدد موجود است.</div>}
               {(!item || item.stock <= 0 || item.price == null) && <div className="error-text">این کالا در حال حاضر قابل خرید نیست؛ آن را حذف کنید.</div>}
               <div className="actions">

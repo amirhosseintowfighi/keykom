@@ -23,6 +23,10 @@ const settings: Record<string, string> = {
   seo_home_title: "کیکم | محصولات مزرعهٔ گردشگری؛ سرکه، میوهٔ خشک، قره‌قروت و گلاب",
   seo_home_description: "فروشگاه اینترنتی مزرعهٔ گردشگری کیکم: سرکه، میوهٔ خشک، قره‌قروت، سرمه، گلاب و فرآورده‌های محلی.",
   orders_enabled: demo ? "1" : "0",
+  stays_enabled: demo ? "1" : "0",
+  stay_deposit_percent: "100",
+  stay_max_advance_days: "180",
+  stay_policy: "[پیش‌نویس — پیش از انتشار بر اساس رویهٔ واقعی تکمیل شود]\n\n## ورود و خروج\n\n[ساعت تحویل و تخلیهٔ اتاق و مدارک لازم هنگام پذیرش را بنویسید.]\n\n## لغو رزرو\n\n[مثلاً: لغو تا چند روز پیش از ورود با چه درصد کسر، و پس از آن چه می‌شود.]\n\n## مقررات اقامت\n\n[حیوان خانگی، استعمال دخانیات، ساعت سکوت و سایر مقررات.]",
   sample_notice: "1",
 };
 const setStmt = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO NOTHING");
@@ -108,6 +112,19 @@ if (empty("testimonials")) {
   const s = db.prepare("INSERT INTO testimonials (name, city, body, is_sample, is_active, sort_order) VALUES (?, ?, ?, 1, 1, ?)");
   s.run("مشتری نمونه", "", "این جای خالی برای نظر واقعی یک مشتری است؛ پس از دریافت نظر واقعی و رضایت مشتری، آن را از پنل جایگزین کنید.", 0);
   s.run("مشتری نمونه", "", "نظرات نمونه با برچسب «متن نمونه» نمایش داده می‌شوند تا با نظر واقعی اشتباه گرفته نشوند.", 1);
+}
+
+if (empty("rooms")) {
+  // Sample rooms: clearly flagged, with prices only in --demo mode.
+  const rooms: [string, string, string, string, number, number, number, number, number, number, number][] = [
+    ["garden-room", "اتاق باغ (نمونه)", "اتاق دونفره رو به باغ.", "سرویس بهداشتی اختصاصی\nصبحانهٔ محلی\nپارکینگ", 2, 3, 900000, 1100000, 350000, 1, 2],
+    ["family-suite", "سوئیت خانوادگی (نمونه)", "سوئیت دوخوابه برای خانواده.", "دو اتاق خواب\nآشپزخانهٔ کوچک\nسرویس بهداشتی اختصاصی\nپارکینگ", 4, 6, 1800000, 2200000, 400000, 2, 1],
+    ["cottage", "کلبهٔ چوبی (نمونه)", "کلبهٔ کوچک دونفره کنار درختان.", "بخاری هیزمی\nایوان\nسرویس بهداشتی اختصاصی", 2, 2, 1300000, 1600000, 0, 1, 1],
+  ];
+  const s = db.prepare(`INSERT INTO rooms (slug, name, summary, description, amenities, base_guests, max_guests, price_weekday, price_weekend, extra_guest_price,
+    min_nights, units, is_active, is_sample, sort_order, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?, ?)`);
+  rooms.forEach((r, i) => s.run(r[0], r[1], r[2], "[پیش‌نویس] توضیح واقعی اتاق، چیدمان و چشم‌انداز را بنویسید و عکس‌های واقعی بارگذاری کنید.", r[3], r[4], r[5],
+    demo ? r[6] : null, demo ? r[7] : null, r[8], r[9], r[10], i, t, t));
 }
 
 if (demo && empty("discounts")) {

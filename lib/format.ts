@@ -37,3 +37,13 @@ export const ORDER_STATUS_LABEL: Record<string, string> = {
   delivered: "تحویل‌شده",
   cancelled: "لغوشده",
 };
+
+export const BOOKING_STATUS_LABEL: Record<string, string> = {
+  pending_payment: "در انتظار پرداخت",
+  payment_failed: "پرداخت ناموفق",
+  confirmed: "قطعی",
+  checked_in: "پذیرش‌شده (در اقامت)",
+  completed: "پایان اقامت",
+  cancelled: "لغوشده",
+  no_show: "عدم حضور",
+};

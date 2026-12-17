@@ -25,6 +25,7 @@ export function Footer() {
         <div>
           <h2>راهنما</h2>
           <ul>
+            <li><Link href="/stay">اقامتگاه و رزرو</Link></li>
             <li><Link href="/story">داستان مزرعه</Link></li>
             <li><Link href="/info/shipping">قوانین خرید و ارسال</Link></li>
             <li><Link href="/info/privacy">حریم خصوصی</Link></li>
@@ -35,7 +36,7 @@ export function Footer() {
         <div>
           <h2>خرید و ارتباط</h2>
           <ul>
-            <li><Link href="/track">پیگیری سفارش</Link></li>
+            <li><Link href="/track">پیگیری سفارش و رزرو</Link></li>
             <li><Link href="/account">حساب کاربری</Link></li>
             {s.phone && <li>تلفن: <a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`} className="ltr">{toFa(s.phone)}</a></li>}
             {s.email && <li>ایمیل: <a href={`mailto:${s.email}`} className="ltr">{s.email}</a></li>}

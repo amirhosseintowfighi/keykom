@@ -7,17 +7,17 @@ import { readSession } from "./session";
 
 export type Permission =
   | "dashboard" | "products" | "categories" | "orders" | "customers" | "discounts"
-  | "shipping" | "content" | "settings" | "users" | "messages";
+  | "shipping" | "content" | "settings" | "users" | "messages" | "stays";
 
 const MATRIX: Record<Role, Permission[]> = {
-  owner: ["dashboard", "products", "categories", "orders", "customers", "discounts", "shipping", "content", "settings", "users", "messages"],
-  manager: ["dashboard", "products", "categories", "orders", "customers", "discounts", "shipping", "content", "settings", "messages"],
+  owner: ["dashboard", "products", "categories", "orders", "customers", "discounts", "shipping", "content", "settings", "users", "messages", "stays"],
+  manager: ["dashboard", "products", "categories", "orders", "customers", "discounts", "shipping", "content", "settings", "messages", "stays"],
   editor: ["dashboard", "products", "categories", "content", "messages"],
-  orders: ["dashboard", "orders", "customers", "messages"],
+  orders: ["dashboard", "orders", "customers", "messages", "stays"],
 };
 
 export const ROLE_LABEL: Record<Role, string> = {
-  owner: "مالک", manager: "مدیر فروشگاه", editor: "ویراستار محتوا و محصول", orders: "مسئول سفارش‌ها",
+  owner: "مالک", manager: "مدیر فروشگاه", editor: "ویراستار محتوا و محصول", orders: "مسئول سفارش‌ها و رزروها",
 };
 
 export function can(role: Role, perm: Permission) {

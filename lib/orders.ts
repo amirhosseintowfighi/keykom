@@ -27,7 +27,7 @@ export function normalizeCart(raw: unknown): CartLine[] {
   return [...map].map(([id, qty]) => ({ id, qty }));
 }
 
-function discountProblem(d: Discount | undefined, subtotal: number): string | null {
+export function discountProblem(d: Discount | undefined, subtotal: number): string | null {
   const t = Date.now();
   if (!d || !d.is_active) return "کد تخفیف معتبر نیست.";
   if (d.starts_at && d.starts_at > t) return "این کد تخفیف هنوز فعال نشده است.";

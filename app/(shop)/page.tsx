@@ -8,6 +8,22 @@ import type { Banner, Testimonial } from "@/lib/types";
 import { CategoryArt, StoryArt } from "@/components/illustrations";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { RichText } from "@/lib/content";
+import { activeRooms } from "@/lib/stays";
+import { RoomCard } from "@/components/stay/RoomCard";
+
+const DEFAULT_FEATURES = [
+  ["تولید در مزرعهٔ خودمان", "محصولات در مزرعهٔ کیکم آماده و بسته‌بندی می‌شوند؛ نه بازفروشی از واسطه‌ها."],
+  ["روش‌های سنتی و ساده", "فرآوری به همان شیوه‌ای که سال‌ها در خانه‌های روستا انجام می‌شده است."],
+  ["بسته‌بندی با دقت", "شیشه و بسته‌ها برای سفر طولانی محافظت می‌شوند تا سالم به دستتان برسند."],
+  ["خرید امن و پیگیری سفارش", "پرداخت از طریق درگاه بانکی معتبر و پیگیری وضعیت سفارش در حساب کاربری."],
+];
+function parseFeatures(raw: string) {
+  const rows = raw.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 8).map((l) => {
+    const [title, ...rest] = l.split("|");
+    return { title: title.trim(), body: rest.join("|").trim() };
+  }).filter((f) => f.title);
+  return rows.length ? rows : DEFAULT_FEATURES.map(([title, body]) => ({ title, body }));
+}
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
@@ -18,6 +34,8 @@ export default function Home() {
   const featured = featuredProducts(4);
   const kinds = cats.map((c) => c.illustration).filter(Boolean) as string[];
   const shelf = kinds.length >= 3 ? kinds.slice(0, 6) : ["vinegar", "dried", "qaraqurut", "rosewater", "sormeh", "basket"];
+  const features = parseFeatures(s.home_features);
+  const rooms = s.stays_enabled === "1" ? activeRooms().slice(0, 3) : [];
   const quotes = all<Testimonial>("SELECT * FROM testimonials WHERE is_active = 1 ORDER BY sort_order, id LIMIT 3");
 
   return (
@@ -59,7 +77,7 @@ export default function Home() {
         <section className="section" aria-labelledby="cats-title">
           <div className="container">
             <div className="section-head">
-              <div><h2 id="cats-title">دسته‌بندی محصولات</h2></div>
+              <div><h2 id="cats-title">{s.home_cats_title || "از سفرهٔ مزرعه چه می‌خواهید؟"}</h2></div>
               <Link href="/products" className="btn btn-ghost btn-sm">همهٔ محصولات</Link>
             </div>
             <div className="cat-grid">
@@ -78,8 +96,8 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="featured-title">
         <div className="container">
           <div className="section-head">
-            <div><h2 id="featured-title">محصولات منتخب</h2></div>
-            <p>محصولاتی که این فصل آماده و در دسترس‌اند.</p>
+            <div><h2 id="featured-title">{s.home_featured_title || "محصولات منتخب"}</h2></div>
+            <p>{s.home_featured_text || "محصولاتی که این فصل آماده و در دسترس‌اند."}</p>
           </div>
           {featured.length ? (
             <div className="product-grid">{featured.map((p) => <ProductCard key={p.id} p={p} />)}</div>
@@ -88,6 +106,18 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      {rooms.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="stay-title">
+          <div className="container">
+            <div className="section-head">
+              <div><h2 id="stay-title">{s.home_stay_title || "اقامت در کیکم"}</h2><p>{s.home_stay_text || "چند شب را در دل باغ بگذرانید؛ اتاق و تاریخ را انتخاب کنید و آنلاین رزرو کنید."}</p></div>
+              <Link href="/stay" className="btn btn-ghost btn-sm">همهٔ اتاق‌ها</Link>
+            </div>
+            <div className="room-grid">{rooms.map((r) => <RoomCard key={r.id} room={r} />)}</div>
+          </div>
+        </section>
+      )}
 
       <section className="section" style={{ background: "var(--paper)", borderBlock: "1px solid var(--sand)" }} aria-labelledby="story-title">
         <div className="container split">
@@ -102,12 +132,9 @@ export default function Home() {
 
       <section className="section" aria-labelledby="why-title">
         <div className="container">
-          <div className="section-head"><div><h2 id="why-title">کیکم چطور کار می‌کند</h2></div></div>
+          <div className="section-head"><div><h2 id="why-title">{s.home_why_title || "ساده، شفاف، از دل مزرعه"}</h2></div></div>
           <ul className="feature-grid">
-            <li className="feature"><h3>تولید در مزرعهٔ خودمان</h3><p>محصولات در مزرعهٔ کیکم آماده و بسته‌بندی می‌شوند؛ نه بازفروشی از واسطه‌ها.</p></li>
-            <li className="feature"><h3>روش‌های سنتی و ساده</h3><p>فرآوری به همان شیوه‌ای که سال‌ها در خانه‌های روستا انجام می‌شده است.</p></li>
-            <li className="feature"><h3>بسته‌بندی با دقت</h3><p>شیشه و بسته‌ها برای سفر طولانی محافظت می‌شوند تا سالم به دستتان برسند.</p></li>
-            <li className="feature"><h3>خرید امن و پیگیری سفارش</h3><p>پرداخت از طریق درگاه بانکی معتبر و پیگیری وضعیت سفارش در حساب کاربری.</p></li>
+            {features.map((f, i) => <li key={i} className="feature"><h3>{f.title}</h3>{f.body && <p>{f.body}</p>}</li>)}
           </ul>
         </div>
       </section>
@@ -115,7 +142,7 @@ export default function Home() {
       {quotes.length > 0 && (
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="quotes-title">
           <div className="container">
-            <div className="section-head"><div><h2 id="quotes-title">نظر خریداران</h2></div></div>
+            <div className="section-head"><div><h2 id="quotes-title">{s.home_quotes_title || "از کسانی که طعم کیکم را چشیده‌اند"}</h2></div></div>
             <div className="quote-grid">
               {quotes.map((q) => (
                 <figure key={q.id} className="quote">
@@ -136,8 +163,8 @@ export default function Home() {
             {s.phone ? <div><dt>تلفن</dt><dd><a href={`tel:${s.phone}`} dir="ltr">{toFa(s.phone)}</a></dd></div> : null}
           </dl>
           <div>
-            <h2 id="visit-title">کیکم را از نزدیک ببینید</h2>
-            <p className="muted">کیکم یک مزرعهٔ گردشگری است. اگر دوست دارید باغ‌ها و جایی را که محصولاتتان از آن می‌آید از نزدیک ببینید، برای هماهنگی بازدید با ما در تماس باشید.</p>
+            <h2 id="visit-title">{s.home_visit_title || "کیکم را از نزدیک ببینید"}</h2>
+            <p className="muted">{s.home_visit_text || "کیکم یک مزرعهٔ گردشگری است. اگر دوست دارید باغ‌ها و جایی را که محصولاتتان از آن می‌آید از نزدیک ببینید، برای هماهنگی بازدید با ما در تماس باشید."}</p>
             <div style={{ display: "flex", gap: ".75rem", flexWrap: "wrap" }}>
               <Link href="/contact" className="btn btn-dark">هماهنگی بازدید</Link>
               <Link href="/products" className="btn btn-ghost">دیدن محصولات</Link>

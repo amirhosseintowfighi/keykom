@@ -4,7 +4,10 @@ import { can, requireAdmin } from "@/lib/auth/admin";
 import { expireStaleOrders } from "@/lib/orders";
 import { paymentProvider } from "@/lib/payments";
 import { formatDate, formatNumber, formatPrice, ORDER_STATUS_LABEL } from "@/lib/format";
-import type { Order } from "@/lib/types";
+import type { Booking, Order } from "@/lib/types";
+import { expireStaleBookings } from "@/lib/stays";
+import { faDate, todayTehran } from "@/lib/dates";
+import { toFa } from "@/lib/format";
 
 export const metadata = { title: "داشبورد" };
 
@@ -23,6 +26,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const samples = n("SELECT COUNT(*) AS n FROM products WHERE is_sample = 1") + n("SELECT COUNT(*) AS n FROM pages WHERE is_sample = 1") + n("SELECT COUNT(*) AS n FROM testimonials WHERE is_sample = 1");
   const recent = can(me.role, "orders") ? all<Order>("SELECT * FROM orders ORDER BY created_at DESC LIMIT 8") : [];
   const provider = paymentProvider();
+  const stays = can(me.role, "stays");
+  if (stays) expireStaleBookings();
+  const tday = todayTehran();
+  const arrivals = stays ? all<Booking>("SELECT * FROM bookings WHERE check_in = ? AND status IN ('confirmed','pending_payment') ORDER BY room_name", tday) : [];
+  const departures = stays ? n("SELECT COUNT(*) AS n FROM bookings WHERE check_out = ? AND status IN ('checked_in','confirmed')", tday) : 0;
+  const inHouse = stays ? n("SELECT COUNT(*) AS n FROM bookings WHERE status = 'checked_in'") : 0;
+  const cancelReqs = stays ? n("SELECT COUNT(*) AS n FROM bookings WHERE cancel_requested = 1 AND status NOT IN ('cancelled','completed')") : 0;
+  const stayRevenue = stays ? n("SELECT COALESCE(SUM(paid_amount - refund_amount),0) AS n FROM bookings WHERE created_at >= ?", Date.now() - 30 * 86400_000) : 0;
 
   return (
     <>
@@ -38,7 +49,24 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <div className="stat"><b>{formatNumber(unread)}</b><span>پیام خوانده‌نشده</span></div>
         <div className="stat"><b>{formatNumber(noPrice)}</b><span>محصول فعال بدون قیمت</span></div>
       </div>
+      {stays && (
+        <>
+          {cancelReqs > 0 && <div className="alert alert-warn" style={{ marginBottom: "1rem" }}><Link href="/admin/bookings?view=requests">{toFa(cancelReqs)} درخواست لغو رزرو</Link> منتظر بررسی است.</div>}
+          <div className="stat-grid">
+            <div className="stat"><b>{formatNumber(stayRevenue)} <small>تومان</small></b><span>دریافتی رزرو ۳۰ روز اخیر</span></div>
+            <div className="stat"><b>{formatNumber(arrivals.length)}</b><span><Link href="/admin/bookings?view=arrivals">ورود امروز</Link></span></div>
+            <div className="stat"><b>{formatNumber(departures)}</b><span><Link href="/admin/bookings?view=departures">خروج امروز</Link></span></div>
+            <div className="stat"><b>{formatNumber(inHouse)}</b><span><Link href="/admin/bookings?view=inhouse">مهمان در اقامت</Link></span></div>
+          </div>
+        </>
+      )}
       <div className="admin-grid">
+        {stays && arrivals.length > 0 && (
+          <section className="admin-card">
+            <h2>ورودهای امروز، {faDate(tday)}</h2>
+            <ul>{arrivals.map((b) => <li key={b.id}><Link href={`/admin/bookings/${b.id}`}>{b.full_name}</Link> — {b.room_name}، {toFa(b.nights)} شب{b.arrival_time ? `، رسیدن ${b.arrival_time}` : ""}</li>)}</ul>
+          </section>
+        )}
         {can(me.role, "orders") && (
           <section className="admin-card">
             <h2>آخرین سفارش‌ها</h2>
