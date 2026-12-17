@@ -26,7 +26,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <div className="admin-top"><h1>سلام {me.name}</h1></div>
+      <div className="admin-top"><h1>داشبورد</h1></div>
       {denied && <div className="alert alert-warn" style={{ marginBottom: "1rem" }}>به آن بخش دسترسی ندارید.</div>}
       {!provider && <div className="alert alert-error" style={{ marginBottom: "1rem" }}>درگاه پرداخت پیکربندی نشده است؛ ثبت سفارش آنلاین بسته است. متغیرهای PAYMENT_PROVIDER و ZARINPAL_MERCHANT_ID را در محیط سرور تنظیم کنید.</div>}
       {provider?.isTest && <div className="alert alert-warn" style={{ marginBottom: "1rem" }}>درگاه در حالت آزمایشی است ({provider.label}). پیش از راه‌اندازی، درگاه واقعی را فعال کنید.</div>}

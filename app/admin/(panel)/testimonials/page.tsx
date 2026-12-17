@@ -21,7 +21,7 @@ export default async function Testimonials({ searchParams }: { searchParams: Pro
           <thead><tr><th>نام</th><th>متن</th><th>وضعیت</th><th></th></tr></thead>
           <tbody>{rows.map((t) => (
             <tr key={t.id}><td>{t.name} {t.is_sample === 1 && <span className="badge badge-sample">نمونه</span>}</td><td className="small">{t.body.slice(0, 80)}</td><td>{t.is_active ? "فعال" : "غیرفعال"}</td>
-              <td><div className="row-actions"><Link href={`?edit=${t.id}`}>ویرایش</Link><ActionButton action={deleteTestimonial} id={t.id} label="حذف" confirm="حذف شود؟" /></div></td></tr>
+              <td><div className="row-actions"><Link href={`?edit=${t.id}`}>ویرایش</Link><ActionButton action={deleteTestimonial} id={t.id} label="حذف" confirm={`نظر «${t.name}» حذف شود؟`} /></div></td></tr>
           ))}</tbody>
         </table></div>
         <section className="admin-card">

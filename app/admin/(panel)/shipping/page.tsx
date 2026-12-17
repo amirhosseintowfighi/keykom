@@ -22,7 +22,7 @@ export default async function Shipping({ searchParams }: { searchParams: Promise
           <tbody>{rows.map((m) => (
             <tr key={m.id}><td>{m.name}</td><td className="num">{m.cost ? formatPrice(m.cost) : "رایگان"}</td><td className="num">{m.free_over != null ? formatPrice(m.free_over) : "—"}</td>
               <td>{m.is_active ? "فعال" : "غیرفعال"}</td>
-              <td><div className="row-actions"><Link href={`?edit=${m.id}`}>ویرایش</Link><ActionButton action={deleteShipping} id={m.id} label="حذف" confirm="روش ارسال حذف شود؟" /></div></td></tr>
+              <td><div className="row-actions"><Link href={`?edit=${m.id}`}>ویرایش</Link><ActionButton action={deleteShipping} id={m.id} label="حذف" confirm={`روش ارسال «${m.name}» حذف شود؟`} /></div></td></tr>
           ))}{!rows.length && <tr><td colSpan={5} className="muted">روشی تعریف نشده است.</td></tr>}</tbody>
         </table></div>
         <section className="admin-card">

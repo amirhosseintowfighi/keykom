@@ -27,7 +27,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
         <h1>{isNew ? "محصول جدید" : p!.name}</h1>
         <div className="row-actions">
           {p && p.is_active === 1 && <Link href={`/product/${p.slug}`} className="btn btn-ghost btn-sm" target="_blank">مشاهده در سایت</Link>}
-          {p && <ActionButton action={deleteProduct} id={p.id} label="حذف محصول" variant="btn-danger btn-sm" confirm="این محصول برای همیشه حذف شود؟" />}
+          {p && <ActionButton action={deleteProduct} id={p.id} label="حذف محصول" variant="btn-danger btn-sm" confirm={`محصول «${p.name}» برای همیشه حذف شود؟`} />}
         </div>
       </div>
       {saved && <div className="alert alert-success" style={{ marginBottom: "1rem" }}>محصول ساخته شد.</div>}

@@ -25,7 +25,7 @@ export default async function Discounts({ searchParams }: { searchParams: Promis
               <td className="num">{formatNumber(d.used_count)}{d.max_uses ? ` از ${formatNumber(d.max_uses)}` : ""}</td>
               <td className="small">{d.starts_at ? formatDay(d.starts_at) : "—"} تا {d.ends_at ? formatDay(d.ends_at) : "—"}</td>
               <td>{d.is_active ? "فعال" : "غیرفعال"}</td>
-              <td><div className="row-actions"><Link href={`?edit=${d.id}`}>ویرایش</Link><ActionButton action={deleteDiscount} id={d.id} label="حذف" confirm="کد تخفیف حذف شود؟" /></div></td></tr>
+              <td><div className="row-actions"><Link href={`?edit=${d.id}`}>ویرایش</Link><ActionButton action={deleteDiscount} id={d.id} label="حذف" confirm={`کد تخفیف «${d.code}» حذف شود؟`} /></div></td></tr>
           ))}{!rows.length && <tr><td colSpan={6} className="muted">کدی تعریف نشده است.</td></tr>}</tbody>
         </table></div>
         <section className="admin-card">

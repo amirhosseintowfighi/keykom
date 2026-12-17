@@ -22,7 +22,7 @@ export default async function Users({ searchParams }: { searchParams: Promise<{ 
             <thead><tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>آخرین ورود</th><th>وضعیت</th><th></th></tr></thead>
             <tbody>{rows.map((u) => (
               <tr key={u.id}><td>{u.name}</td><td className="ltr">{u.email}</td><td>{ROLE_LABEL[u.role]}</td><td>{u.last_login_at ? formatDate(u.last_login_at) : "—"}</td><td>{u.is_active ? "فعال" : "غیرفعال"}</td>
-                <td><div className="row-actions"><Link href={`?edit=${u.id}`}>ویرایش</Link><ActionButton action={deleteAdminUser} id={u.id} label="حذف" confirm="کاربر حذف شود؟" /></div></td></tr>
+                <td><div className="row-actions"><Link href={`?edit=${u.id}`}>ویرایش</Link><ActionButton action={deleteAdminUser} id={u.id} label="حذف" confirm={`کاربر «${u.name}» حذف شود؟`} /></div></td></tr>
             ))}</tbody>
           </table></div>
           <div className="admin-card small" style={{ marginTop: "1rem" }}>

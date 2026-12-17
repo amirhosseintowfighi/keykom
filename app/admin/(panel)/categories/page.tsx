@@ -22,7 +22,7 @@ export default async function Categories({ searchParams }: { searchParams: Promi
           <thead><tr><th>نام</th><th>نامک</th><th>محصولات</th><th>وضعیت</th><th></th></tr></thead>
           <tbody>{rows.map((c) => (
             <tr key={c.id}><td>{c.name}</td><td className="ltr">{c.slug}</td><td className="num">{formatNumber(c.n)}</td><td>{c.is_active ? "فعال" : "غیرفعال"}</td>
-              <td><div className="row-actions"><Link href={`?edit=${c.id}`}>ویرایش</Link><ActionButton action={deleteCategory} id={c.id} label="حذف" confirm="دسته حذف شود؟ محصولات آن بدون دسته می‌شوند." /></div></td></tr>
+              <td><div className="row-actions"><Link href={`?edit=${c.id}`}>ویرایش</Link><ActionButton action={deleteCategory} id={c.id} label="حذف" confirm={`دستهٔ «${c.name}» حذف شود؟ محصولات آن بدون دسته می‌شوند.`} /></div></td></tr>
           ))}</tbody>
         </table></div>
         <section className="admin-card">
