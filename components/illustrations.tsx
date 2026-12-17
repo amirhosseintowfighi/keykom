@@ -110,52 +110,17 @@ export function CategoryArt({ kind, ...p }: P & { kind?: string | null }) {
 }
 
 /** Hero scene: rolling hills, the logo's tree-with-a-door, sun and leaves. */
-export function FarmScene(p: P) {
-  return (
-    <svg viewBox="0 0 520 520" className="scene" {...base()} {...p}>
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a4136" /><stop offset="1" stopColor="#2b2620" /></linearGradient>
-        <clipPath id="arch"><path d="M60 500V230c0-110 90-190 200-190s200 80 200 190v270z" /></clipPath>
-      </defs>
-      <g clipPath="url(#arch)">
-        <rect width="520" height="520" fill="url(#sky)" />
-        <circle cx="370" cy="150" r="46" fill="#e3a867" opacity=".9" />
-        <circle cx="370" cy="150" r="70" fill="#e3a867" opacity=".12" />
-        <path d="M0 360c80-50 160-60 260-30s180 10 260-30v220H0z" fill="#4e7343" />
-        <path d="M0 410c100-40 200-30 290 0s160 20 230-10v130H0z" fill="#3d5c33" />
-        <path d="M0 450c120-30 240-20 340 10 70 20 130 10 180 0v60H0z" fill="#2f4a28" />
-        {/* the brand mark itself, in cream, standing in the landscape */}
-        <image href="/brand/mark-cream.svg" x="120" y="150" width="280" height="236" />
-      </g>
-      <path d="M60 500V230c0-110 90-190 200-190s200 80 200 190v270" fill="none" stroke="#f6f1e7" strokeOpacity=".35" strokeWidth="3" />
-    </svg>
-  );
-}
-
 export function StoryArt(p: P) {
+  /* The brand mark — a tree with a door in its trunk — drawn as the subject, standing on a plank. */
   return (
     <svg viewBox="0 0 500 400" {...base()} {...p} style={{ width: "100%", height: "100%" }}>
       <rect width="500" height="400" fill="#e2e9d6" />
-      <circle cx="390" cy="90" r="40" fill="#e3a867" opacity=".8" />
-      <path d="M0 270c90-40 180-40 260-10s160 20 240-20v160H0z" fill="#a9c08e" />
-      <path d="M0 310c120-30 220-20 300 10s140 10 200-10v100H0z" fill="#6f8f58" />
-      {[60, 130, 200].map((x, i) => (
-        <g key={i} transform={`translate(${x} ${200 + i * 6})`}>
-          <rect x="16" y="40" width="10" height="60" fill="#5a4a3a" />
-          <circle cx="21" cy="30" r="34" fill="#3d5c33" />
-          <circle cx="8" cy="22" r="5" fill="#c3607a" /><circle cx="34" cy="34" r="5" fill="#e3a867" /><circle cx="22" cy="10" r="5" fill="#c3607a" />
-        </g>
-      ))}
-      <g transform="translate(300 180)">
-        <path d="M0 120V40L60 0l60 40v80z" fill="#f6f1e7" stroke="#2b2620" strokeWidth="4" />
-        <path d="M44 120V80c0-10 8-16 16-16s16 6 16 16v40z" fill="#2b2620" />
-        <rect x="14" y="50" width="22" height="20" rx="3" fill="#94501d" />
-        <rect x="84" y="50" width="22" height="20" rx="3" fill="#94501d" />
-      </g>
+      <image href="/brand/mark-dark.svg" x="130" y="70" width="240" height="202" opacity=".92" />
+      <rect x="70" y="290" width="360" height="14" rx="3" fill={C.bark} />
+      <rect x="70" y="304" width="360" height="5" fill={C.ink} opacity=".25" />
     </svg>
   );
 }
-
 export function EmptyBasket(p: P) {
   return (
     <svg viewBox="0 0 120 120" {...base()} {...p}>

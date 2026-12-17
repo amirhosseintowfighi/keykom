@@ -5,8 +5,7 @@ import { getSettings } from "@/lib/settings";
 import { JsonLd, abs } from "@/lib/seo";
 import { toFa } from "@/lib/format";
 import type { Banner, Testimonial } from "@/lib/types";
-import { CategoryArt, FarmScene, StoryArt } from "@/components/illustrations";
-import { BoxIcon, HandIcon, LeafIcon, ShieldIcon } from "@/components/icons";
+import { CategoryArt, StoryArt } from "@/components/illustrations";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { RichText } from "@/lib/content";
 
@@ -17,6 +16,8 @@ export default function Home() {
   const hero = one<Banner>("SELECT * FROM banners WHERE placement = 'home_hero' AND is_active = 1 ORDER BY sort_order, id LIMIT 1");
   const cats = activeCategories();
   const featured = featuredProducts(4);
+  const kinds = cats.map((c) => c.illustration).filter(Boolean) as string[];
+  const shelf = kinds.length >= 3 ? kinds.slice(0, 6) : ["vinegar", "dried", "qaraqurut", "rosewater", "sormeh", "basket"];
   const quotes = all<Testimonial>("SELECT * FROM testimonials WHERE is_active = 1 ORDER BY sort_order, id LIMIT 3");
 
   return (
@@ -34,7 +35,6 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-inner">
           <div>
-            <span className="eyebrow">{s.tagline || "مزرعهٔ گردشگری کیکم"}</span>
             <h1 id="hero-title">{hero?.title || "طعم مزرعه، همان‌طور که هست"}</h1>
             <p className="lead">{hero?.subtitle || "سرکه، میوهٔ خشک، قره‌قروت، گلاب و فرآورده‌های محلی که در مزرعهٔ کیکم و با روش‌های ساده و قدیمی آماده می‌شوند."}</p>
             <div className="hero-actions">
@@ -42,10 +42,15 @@ export default function Home() {
               <Link href="/story" className="btn btn-ghost">داستان مزرعه</Link>
             </div>
           </div>
-          <div className="hero-art">
-            <FarmScene />
-            <div className="glass glass-card b"><strong>از درخت تا شیشه</strong>هر محصول با نام و نشان مزرعه</div>
-            <div className="glass glass-card a"><strong>{toFa(cats.length)} دستهٔ محصول</strong>برداشت فصلی، بسته‌بندی در مزرعه</div>
+          <div className="pantry" aria-hidden="true">
+            {[shelf.slice(0, 3), shelf.slice(3, 6)].filter((row) => row.length).map((row, i) => (
+              <div key={i} className="pantry-row">
+                <div className="pantry-items">
+                  {row.map((k, j) => <CategoryArt key={j} kind={k} />)}
+                </div>
+                <div className="plank" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -54,7 +59,7 @@ export default function Home() {
         <section className="section" aria-labelledby="cats-title">
           <div className="container">
             <div className="section-head">
-              <div><h2 id="cats-title">از سفرهٔ مزرعه چه می‌خواهید؟</h2></div>
+              <div><h2 id="cats-title">دسته‌بندی محصولات</h2></div>
               <Link href="/products" className="btn btn-ghost btn-sm">همهٔ محصولات</Link>
             </div>
             <div className="cat-grid">
@@ -97,12 +102,12 @@ export default function Home() {
 
       <section className="section" aria-labelledby="why-title">
         <div className="container">
-          <div className="section-head"><div><h2 id="why-title">ساده، شفاف، از دل مزرعه</h2></div></div>
+          <div className="section-head"><div><h2 id="why-title">کیکم چطور کار می‌کند</h2></div></div>
           <ul className="feature-grid">
-            <li className="feature"><span className="ic" aria-hidden="true"><LeafIcon /></span><h3>تولید در مزرعهٔ خودمان</h3><p>محصولات در مزرعهٔ کیکم آماده و بسته‌بندی می‌شوند؛ نه بازفروشی از واسطه‌ها.</p></li>
-            <li className="feature"><span className="ic" aria-hidden="true"><HandIcon /></span><h3>روش‌های سنتی و ساده</h3><p>فرآوری به همان شیوه‌ای که سال‌ها در خانه‌های روستا انجام می‌شده است.</p></li>
-            <li className="feature"><span className="ic" aria-hidden="true"><BoxIcon /></span><h3>بسته‌بندی با دقت</h3><p>شیشه و بسته‌ها برای سفر طولانی محافظت می‌شوند تا سالم به دستتان برسند.</p></li>
-            <li className="feature"><span className="ic" aria-hidden="true"><ShieldIcon /></span><h3>خرید امن و پیگیری سفارش</h3><p>پرداخت از طریق درگاه بانکی معتبر و پیگیری وضعیت سفارش در حساب کاربری.</p></li>
+            <li className="feature"><h3>تولید در مزرعهٔ خودمان</h3><p>محصولات در مزرعهٔ کیکم آماده و بسته‌بندی می‌شوند؛ نه بازفروشی از واسطه‌ها.</p></li>
+            <li className="feature"><h3>روش‌های سنتی و ساده</h3><p>فرآوری به همان شیوه‌ای که سال‌ها در خانه‌های روستا انجام می‌شده است.</p></li>
+            <li className="feature"><h3>بسته‌بندی با دقت</h3><p>شیشه و بسته‌ها برای سفر طولانی محافظت می‌شوند تا سالم به دستتان برسند.</p></li>
+            <li className="feature"><h3>خرید امن و پیگیری سفارش</h3><p>پرداخت از طریق درگاه بانکی معتبر و پیگیری وضعیت سفارش در حساب کاربری.</p></li>
           </ul>
         </div>
       </section>
@@ -110,7 +115,7 @@ export default function Home() {
       {quotes.length > 0 && (
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="quotes-title">
           <div className="container">
-            <div className="section-head"><div><h2 id="quotes-title">از کسانی که طعم کیکم را چشیده‌اند</h2></div></div>
+            <div className="section-head"><div><h2 id="quotes-title">نظر خریداران</h2></div></div>
             <div className="quote-grid">
               {quotes.map((q) => (
                 <figure key={q.id} className="quote">
@@ -125,10 +130,14 @@ export default function Home() {
 
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="visit-title">
         <div className="container split rev">
-          <div className="visit-art" aria-hidden="true"><span className="logo-mark" /></div>
+          <dl className="visit-card">
+            <div><dt>نشانی</dt><dd>{s.address || "نشانی دقیق را هنگام هماهنگی می‌فرستیم"}</dd></div>
+            {s.working_hours ? <div><dt>ساعات پاسخ‌گویی</dt><dd>{s.working_hours}</dd></div> : null}
+            {s.phone ? <div><dt>تلفن</dt><dd><a href={`tel:${s.phone}`} dir="ltr">{toFa(s.phone)}</a></dd></div> : null}
+          </dl>
           <div>
             <h2 id="visit-title">کیکم را از نزدیک ببینید</h2>
-            <p className="muted">کیکم فقط یک فروشگاه نیست؛ یک مزرعهٔ گردشگری است. اگر دوست دارید باغ‌ها و جایی را که محصولاتتان از آن می‌آید از نزدیک ببینید، برای هماهنگی بازدید با ما در تماس باشید.</p>
+            <p className="muted">کیکم یک مزرعهٔ گردشگری است. اگر دوست دارید باغ‌ها و جایی را که محصولاتتان از آن می‌آید از نزدیک ببینید، برای هماهنگی بازدید با ما در تماس باشید.</p>
             <div style={{ display: "flex", gap: ".75rem", flexWrap: "wrap" }}>
               <Link href="/contact" className="btn btn-dark">هماهنگی بازدید</Link>
               <Link href="/products" className="btn btn-ghost">دیدن محصولات</Link>
